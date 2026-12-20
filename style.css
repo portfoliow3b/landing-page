@@ -88,3 +88,35 @@ header{padding-top:.5rem;padding-bottom:.5rem}
 .brand-rodape img{height:6rem}
 @media(max-width:800px){.brand img{height:2.5rem}.brand-rodape img{height:5rem}}
 section{scroll-margin-top:4.75rem}
+
+/* ===== Scroll cinematográfico (GSAP): hero em camadas ===== */
+.hero-stage{display:none}
+@media not all and (orientation:portrait) and (max-width:1100px){
+.hero.has-stage>.foto{display:none}
+.hero-stage{display:block;position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}}
+.hs-box{position:absolute;perspective:1500px;perspective-origin:66% 45%}
+.hs-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hs-shadow{position:absolute;left:55%;top:60.5%;width:24%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(16,3,3,.7),rgba(16,3,3,0));filter:blur(8px);rotate:-4deg;opacity:.6}
+.hs-anchor{position:absolute;left:65.5%;top:48.9%;width:0;height:0;transform:rotateX(11deg) rotateY(-15deg)}
+.hs-spin{position:absolute;left:0;top:0;width:0;height:0;transform:rotate(-77deg)}
+.hs-watch{position:absolute;display:block;max-width:none;width:calc(var(--bw)*.16);height:auto;left:calc(var(--bw)*-.0736);top:calc(var(--bw)*-.1237);filter:drop-shadow(0 calc(var(--bw)*.012) calc(var(--bw)*.014) rgba(10,2,2,.55))}
+/* GSAP assume as entradas: neutraliza as transições CSS equivalentes (hover preservado) */
+html.gsap-on .col .foto{clip-path:none;transition:none}
+html.gsap-on .col article>div>*{opacity:1;translate:none;transition:none!important}
+html.gsap-on .col .u{transition:background-size .45s var(--ease-out),background-position .45s var(--ease-out)!important}
+html.gsap-on .rail li>*{translate:none;transition:none}
+html.gsap-on .rail li::before{transform:scaleX(var(--ln,0));transition:none}
+/* sanfona refinada */
+.ac{transition:grid-template-rows .7s var(--ease-io),padding-bottom .7s var(--ease-io),visibility 0s linear .7s}
+.ac p{transition:opacity .45s var(--ease-out),translate .9s var(--ease-out)}
+.open p{transition-delay:.18s}
+.faq button::before,.faq button::after{transition:transform .7s var(--ease-io)}
+
+/* ===== Hero · sticky storytelling (o relógio assume a cena enquanto o texto se retira) ===== */
+.hs-veil{display:none}
+@media not all and (orientation:portrait) and (max-width:1100px){
+.hs-veil{display:block;position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 62% 70% at 50% 50%,rgba(14,3,3,0) 38%,rgba(14,3,3,.82) 100%)}
+html.gsap-on .hero-track::after{content:"";display:block;height:min(75svh,44rem)}
+html.gsap-on .hero-track .hero{position:sticky;top:var(--stick,0px)}
+html.gsap-on .hero::before{opacity:var(--vg,1)}}
+@media not all and (orientation:portrait) and (max-width:1100px) and (max-height:560px){html.gsap-on .hero-track::after{height:45svh}}
